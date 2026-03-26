@@ -550,6 +550,17 @@ config MMC_SDHCI_AM654
 	  Support for Secure Digital Host Controller Interface (SDHCI)
 	  controllers present on TI's AM654 SOCs.
 
+config MMC_SDHCI_GENERIC
+	bool "SDHCI support for generic SDHCI controllers"
+	depends on MMC_SDHCI
+	select MMC_SDHCI_IO_ACCESSORS
+	help
+	  This selects the drivers for a generic SDHC-based MMC controller.
+	  If you have such a device which does not have any other drivers,
+	  say Y.
+
+	  If unsure, say N.
+
 config MMC_SDHCI_IPROC
 	bool "SDHCI support for the iProc SD/MMC Controller"
 	depends on MMC_SDHCI
